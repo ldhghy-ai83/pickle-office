@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F3EC">
+<title>피클 비서실 · 12월 대시보드</title>
+<style>
+:root{
+  --bg:#F7F3EC; --card:#fff; --ink:#2B3147; --ink2:#565E77; --muted:#8B90A4;
+  --line:#EEE7DB; --line2:#F5EFE4;
+  --blue:#4A79E8; --blue-50:#EDF2FF; --blue-100:#DCE6FF;
+  --red:#DE5B4F; --red-50:#FDEDEB;
+  --amber:#D9962F; --amber-50:#FCF3E1;
+  --mint:#2E9C7F; --mint-50:#E6F6F0;
+  --violet:#7156CE; --violet-50:#F0ECFB;
+  --pink:#D9688A; --pink-50:#FDECF1;
+  --shadow:0 1px 2px rgba(43,49,71,.05), 0 18px 38px -26px rgba(43,49,71,.35);
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55; letter-spacing:-0.01em;
+  background-image:
+    radial-gradient(1200px 520px at 12% -10%, #FFF2DF 0%, rgba(255,242,223,0) 62%),
+    radial-gradient(900px 480px at 92% 2%, #E8F0FF 0%, rgba(232,240,255,0) 60%),
+    radial-gradient(700px 700px at 60% 120%, #F0FBF4 0%, rgba(240,251,244,0) 65%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1140px; margin:0 auto; padding:clamp(14px,2.4vw,26px) clamp(13px,3.2vw,28px) 72px}
+
+/* ---------- header ---------- */
+.head{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:clamp(14px,2.2vw,20px)}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.logo{width:46px; height:46px; border-radius:15px; background:linear-gradient(160deg,#FFFFFF,#F2F6FF); display:grid; place-items:center; box-shadow:0 6px 16px -10px rgba(74,121,232,.55), inset 0 0 0 1px rgba(74,121,232,.12); flex:0 0 auto}
+.brand h1{margin:0; font-size:clamp(19px,2.6vw,23px); font-weight:800; letter-spacing:-0.035em}
+.brand p{margin:2px 0 0; font-size:12.5px; color:var(--muted); font-weight:500}
+.head-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.clock{display:flex; align-items:baseline; gap:5px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:7px 12px; box-shadow:va(--shadow)}
+.clock b{font-size:14px; font-variant-numeric:tabular-nums; font-weight:700}
+.clock small{font-size:10px; color:var(--muted); font-weight:600}
+.hbtn{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink2); border-radius:12px; padding:8px 13px; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:.18s}
+.hbtn:hover{border-color:#DCE3F5; color:var(--blue); background:#FBFDFF}
+
+/* ---------- hero ---------- */
+.hero{display:grid; grid-template-columns:minmax(0,1.28fr) minmax(0,1fr); gap:clamp(12px,1.7vw,18px); align-items:start}
+@media (max-width:940px){ .hero{grid-template-columns:1fr} }
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.room-card{padding:8px 8px 10px; overflow:hidden; position:relative}
+.room{border-radius:16px; overflow:hidden; background:radial-gradient(120% 90% at 50% 0%, #FFF9F0 0%, #FDF4E7 55%, #FBEFDF 100%)}
+.room svg{display:block; width:100%; height:auto}
+.say{display:flex; gap:9px; align-items:flex-start; margin:10px 4px 0; padding:9px 12px; background:linear-gradient(180deg,#F6F9FF,#EFF4FF); border:1px solid #E1E9FB; border-radius:14px; position:relative}
+.say::before{content:""; position:absolute; top:-6px; left:26px; width:12px; height:12px; background:#F6F9FF; border-left:1px solid #E1E9FB; border-top:1px solid #E1E9FB; transform:rotate(45deg); border-radius:3px 0 0 0}
+.say-av{flex:0 0 auto; width:24px; height:24px; border-radius:8px; background:linear-gradient(160deg,#8FB8FF,#4A79E8); color:#fff; font-size:12px; font-weight:800; display:grid; place-items:center; box-shadow:0 3px 8px -4px rgba(74,121,232,.8)}
+.say p{margin:1px 0 0; font-size:12.5px; color:#3D4A6B; font-weight:550; min-height:19px}
+.say p.flash{animation:flashIn .45s ease}
+@keyframes flashIn{from{opacity:0; transform:translateY(3px)} to{opacity:1; transform:none}}
+.room-nav{display:flex; flex-wrap:wrap; gap:6px; margin:9px 4px 2px}
+.room-nav .lbl{font-size:11px; color:var(--muted); font-weight:600; align-self:center; margin-right:2px}
+.chip{appearance:none; font:inherit; font-size:11.5px; font-weight:600; color:#4B5573; background:#FBF8F1; border:1px solid #EFE7D8; border-radius:999px; padding:5px 10px; cursor:pointer; transition:.16s; white-space:nowrap}
+.chip:hover{background:#fff; border-color:#DCD3C1; transform:translateY(-1px); box-shadow:0 4px 10px -8px rgba(43,49,71,.5)}
+
+/* ---------- dday ---------- */
+.side{display:flex; flex-direction:column; gap:clamp(10px,1.4vw,14px)}
+.dday-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:520px){ .dday-grid{gap:8px} }
+.dday{position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 12px 12px; cursor:pointer; transition:.18s; box-shadow:0 1px 2px rgba(43,49,71,.04)}
+.dday:hover{transform:translateY(-2px); box-shadow:0 14px 26px -20px rgba(43,49,71,.55); border-color:#E6DED0}
+.dday .bar{position:absolute; inset:0 auto 0 0; width:4px; background:var(--acc)}
+.dday .top{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.dday .lab{font-size:10.5px; font-weight:700; color:var(--acc); letter-spacing:.01em}
+.dday .dd{font-size:10.5px; font-weight:800; color:#fff; background:var(--acc); border-radius:999px; padding:2px 8px; white-space:nowrap}
+.dday .dd.soon{background:var(--acc)}
+.dday h3{margin:6px 0 1px; font-size:13px; font-weight:750; letter-spacing:-0.02em; line-height:1.3}
+.dday p{margin:0; font-size:11px; color:var(--muted); line-height:1.4}
+.dday .live{margin-top:7px; display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--red); font-variant-numeric:tabular-nums}
+.dot{width:6px; height:6px; border-radius:50%; background:currentColor; box-shadow:0 0 0 0 currentColor; animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(222,91,79,.5)}70%{box-shadow:0 0 0 7px rgba(222,91,79,0)}100%{box-shadow:0 0 0 0 rgba(222,91,79,0)}}
+.live.off{color:var(--muted)}
+.t-red{--acc:#DE5B4F} .t-amber{--acc:#D9962F} .t-violet{--acc:#7156CE} .t-blue{--acc:#4A79E8}
+
+.progress{padding:13px 15px 14px}
+.progress .pt{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.progress .pt span{font-size:12px; font-weight:700; color:var(--ink2)}
+.progress .pt b{font-size:15px; font-weight:800; font-variant-numeric:tabular-nums}
+.progress .track{height:9px; border-radius:99px; background:#F1ECE2; margin:9px 0 7px; overflow:hidden}
+.progress .track i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#7FA8FF,#4A79E8); transition:width .45s cubic-bezier(.22,1,.36,1)}
+.progress .ps{margin:0; font-size:11.5px; color:var(--muted)}
+.progress .ps b{color:var(--ink2); font-weight:700}
+
+/* ---------- filters ---------- */
+.filters{position:sticky; top:0; z-index:30; margin:clamp(16px,2.4vw,22px) 0 clamp(12px,2vw,18px); padding:10px 0 9px; background:linear-gradient(180deg, rgba(247,243,236,.96) 62%, rgba(247,243,236,0)); backdrop-filter:blur(6px)}
+.tabs{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none; font:inherit; font-size:12.5px; font-weight:650; color:#5E657C; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 13px; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; transition:.16s}
+.tab b{font-size:10.5px; font-weight:800; color:var(--muted); background:#F6F2EA; border-radius:999px; padding:1px 6px; min-width:19px; text-align:center; transition:.16s}
+.tab:hover{border-color:#E2DACB; color:var(--ink)}
+.tab.on{background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:0 8px 18px -14px rgba(43,49,71,.9)}
+.tab.on b{background:rgba(255,255,255,.18); color:#fff}
+.searchrow{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap}
+.search{flex:1 1 220px; display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:0 11px; height:38px}
+.search svg{flex:0 0 auto; opacity:.5}
+.search input{border:0; outline:0; font:inherit; font-size:13px; width:100%; background:transparent; color:var(--ink)}
+.search input::placeholder{color:#A9AEBF}
+.seg{display:flex; background:#fff; border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px}
+.seg button{appearance:none; border:0; background:transparent; font:inherit; font-size:12px; font-weight:650; color:var(--muted); padding:6px 11px; border-radius:9px; cursor:pointer; transition:.15s}
+.seg button.on{background:#F2F5FD; color:var(--blue)}
+
+/* ---------- sections ---------- */
+.sec{scroll-margin-top:118px; margin-bottom:clamp(18px,3vw,28px)}
+.sec-head{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.sec-ico{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:17px; background:var(--acc-50); flex:0 0 auto}
+.sec-head h2{margin:0; font-size:clamp(15.5px,2.2vw,17px); font-weight:800; letter-spacing:-0.03em}
+.sec-head .meta{margin-left:auto; font-size:11.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+.sec-blurb{margin:0 0 11px 44px; font-size:12px; color:var(--muted); line-height:1.5}
+@media (max-width:560px){ .sec-blurb{margin-left:0} }
+.list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:820px){ .list{grid-template-columns:1fr} }
+.item{display:grid; grid-template-columns:26px 1fr; gap:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 13px 12px 12px; transition:.18s; position:relative}
+.item:hover{border-color:#E4DCCB; box-shadow:0 14px 26px -24px rgba(43,49,71,.6)}
+.item.wide{grid-column:1 / -1}
+.tick{appearance:none; width:22px; height:22px; margin-top:1px; border-radius:8px; border:1.6px solid #D8D2C6; background:#fff; cursor:pointer; display:grid; place-items:center; transition:.16s; padding:0}
+.tick:hover{border-color:var(--blue); background:var(--blue-50)}
+.tick svg{width:12px; height:12px; opacity:0; transform:scale(.6); transition:.16s}
+.item.done .tick{background:var(--blue); border-color:var(--blue)}
+.item.done .tick svg{opacity:1; transform:scale(1)}
+.item.done h3{text-decoration:line-through; text-decoration-thickness:1.5px; color:#A6AAB8}
+.item.done .facts,.item.done .note{opacity:.62}
+.r1{display:flex; align-items:flex-start; gap:8px; justify-content:space-between}
+.item h3{margin:0; font-size:13.6px; font-weight:750; letter-spacing:-0.02em; line-height:1.4; transition:.16s}
+.pill{flex:0 0 auto; font-size:10.5px; font-weight:750; padding:2.5px 8px; border-radius:999px; white-space:nowrap; margin-top:1px; letter-spacing:0}
+.p-urgent{background:var(--red-50); color:var(--red)}
+.p-soon{background:var(--amber-50); color:var(--amber)}
+.p-info{background:var(--blue-50); color:var(--blue)}
+.p-live{background:var(--mint-50); color:var(--mint)}
+.p-check{background:var(--violet-50); color:var(--violet)}
+.p-done{background:#F1F5F3; color:#5F8A79}
+.facts{display:grid; grid-template-columns:1fr; gap:3px; margin:8px 0 0}
+.facts div{display:flex; gap:7px; font-size:12px; line-height:1.5}
+.facts dt{flex:0 0 auto; color:var(--muted); font-weight:600; min-width:52px}
+.facts dd{margin:0; color:var(--ink2); font-weight:500}
+.facts dd b{font-weight:750; color:var(--ink)}
+.note{margin:8px 0 0; font-size:12px; color:#6B7288; line-height:1.55; padding-left:9px; border-left:2px solid var(--acc-50)}
+.lnk{display:inline-flex; align-items:center; gap:3px; margin-top:9px; font-size:11.5px; font-weight:700; color:var(--blue); text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.cd{font-variant-numeric:tabular-nums; font-weight:800; color:var(--red)}
+.item .live{display:inline-block; margin-top:8px; font-size:11.5px; font-weight:700; color:var(--red); font-variant-numeric:tabular-nums}
+.foot{grid-column:1 / -1; margin:2px 0 0; font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:6px}
+.empty{grid-column:1/-1; text-align:center; padding:34px 16px; color:var(--muted); font-size:13px; background:#fff; border:1px dashed #E3DBCB; border-radius:16px}
+
+/* ---------- calendar ---------- */
+.calwrap{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px}
+.calhead{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px}
+.calhead b{font-size:13px; font-weight:800}
+.calhead span{font-size:11px; color:var(--muted)}
+.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+.caldow{text-align:center; font-size:10.5px; font-weight:700; color:var(--muted); padding-bottom:2px}
+.caldow.sun{color:#D96A62} .caldow.sat{color:#5A83D6}
+.cell{position:relative; aspect-ratio:1/.92; border-radius:10px; border:1px solid transparent; background:#FCFAF6; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:5px; font-size:11.5px; font-weight:650; color:#5B6379; cursor:default; transition:.15s}
+.cell.pad{background:transparent; color:#D5D0C6}
+.cell.has{cursor:pointer; background:#F4F7FF; border-color:#E3EAFA}
+.cell.has:hover{border-color:#C9D8F6; transform:translateY(-1px)}
+.cell.sel{background:var(--ink); color:#fff; border-color:var(--ink)}
+.cell.sel .ev{background:rgba(255,255,255,.85)}
+.cell.today{box-shadow:inset 0 0 0 1.6px #E4635B}
+.cell .n{font-variant-numeric:tabular-nums}
+.cell .marks{display:flex; gap:2.5px; margin-top:3px; flex-wrap:wrap; justify-content:center}
+.ev{width:5px; height:5px; border-radius:50%}
+.ev.party{background:#7156CE} .ev.travel{background:#4A79E8} .ev.cal{background:#D9962F}
+.cell .tag{position:absolute; bottom:3px; font-size:8.5px; font-weight:800; letter-spacing:-0.02em; color:#7C86A0}
+.cell.sel .tag{color:#fff; opacity:.85}
+.range{background:#F0F4FE}
+.range.start{border-top-left-radius:10px}
+
+/* ---------- footer ---------- */
+.foot-note{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--muted)}
+.foot-note b{color:var(--ink2)}
+.mini{appearance:none; border:1px solid var(--line); background:#fff; color:var(--muted); font:inherit; font-size:11.5px; font-weight:600; padding:6px 11px; border-radius:10px; cursor:pointer}
+.mini:hover{color:var(--red); border-color:#F0D3CF; background:#FFF8F7}
+
+/* ---------- svg interplay ---------- */
+.hotspot{cursor:pointer; transform-box:fill-box; transform-origin:50% 92%; transition:transform .3s cubic-bezier(.22,1,.36,1), filter .3s}
+.hotspot:hover,.hotspot:focus-visible{transform:translateY(-4px) scale(1.012); filter:drop-shadow(0 9px 10px rgba(74,121,232,.22))}
+.hotspot:focus{outline:none}
+.bulb{transform-box:fill-box; transform-origin:center; animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.55} 50%{opacity:1}}
+.steam{transform-box:fill-box; transform-origin:center bottom; opacity:0; animation:steam 3.4s ease-in-out infinite}
+@keyframes steam{0%{opacity:0; transform:translateY(2px) scaleY(.8)} 30%{opacity:.85} 75%{opacity:.5} 100%{opacity:0; transform:translateY(-9px) scaleY(1.1)}}
+.pickle{transform-box:fill-box; transform-origin:50% 100%; animation:bob 3.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)}}
+.eye{transform-box:fill-box; transform-origin:center; animation:blink 5.4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)} 95%,97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 40 40">
+          <rect x="6" y="5" width="8" height="30" rx="4" fill="#4A79E8"/>
+          <rect x="26" y="5" width="8" height="30" rx="4" fill="#4A79E8"/>
+          <rect x="6" y="20" width="28" height="5" rx="2.5" fill="#3E6BD8"/>
+          <rect x="6" y="30" width="28" height="5" rx="2.5" fill="#3E6BD8"/>
+          <circle cx="15.5" cy="14" r="2.4" fill="#26324F"/><circle cx="24.5" cy="14" r="2.4" fill="#26324F"/>
+          <path d="M17.5,17.6 q2.5,2.2 5,0" fill="none" stroke="#26324F" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>피클 비서실</h1>
+        <p><span id="todayLine">2026년 12월 1일 화요일</span> · 12월 운영 보드</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="clock"><b id="clock">--:--:--</b><small>KST</small></div>
+      <button class="hbtn" id="topBtn" type="button">오늘 할 일만 보기</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="card room-card">
+      <div class="room" id="room"><svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 760 620" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><defs>
+  <linearGradient id="wallL" x1="0" y1="0" x2="0.35" y2="1">
+    <stop offset="0" stop-color="#FDF4E9"/><stop offset="1" stop-color="#F8E8D5"/>
+  </linearGradient>
+  <linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8E9D5"/><stop offset="1" stop-color="#EED8BD"/>
+  </linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0.45" y2="1">
+    <stop offset="0" stop-color="#F7E1C1"/><stop offset="1" stop-color="#E9C99B"/>
+  </linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#96BEFF"/><stop offset="0.5" stop-color="#6E99F6"/><stop offset="1" stop-color="#4877E6"/>
+  </linearGradient>
+  <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F2F8FF"/><stop offset="1" stop-color="#D9E9FF"/>
+  </linearGradient>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#BEDFFF"/><stop offset="1" stop-color="#EBF7FF"/>
+  </linearGradient>
+</defs>
+<polygon points="400.0,230.0 100.4,403.0 100.4,213.0 400.0,40.0" fill="url(#wallL)"/>
+<polygon points="400.0,230.0 699.6,403.0 699.6,213.0 400.0,40.0" fill="url(#wallR)"/>
+<polyline points="400.0,40.0 400.0,230.0" fill="none" stroke="#E9D2B6" stroke-width="1.6"/>
+<polyline points="400.0,40.0 100.4,213.0" fill="none" stroke="#FDF6EC" stroke-width="3"/>
+<polyline points="400.0,40.0 699.6,213.0" fill="none" stroke="#F4E2CC" stroke-width="3"/>
+<polygon points="400.0,230.0 100.4,403.0 100.4,390.0 400.0,217.0" fill="#FFFBF3"/>
+<polygon points="400.0,230.0 699.6,403.0 699.6,390.0 400.0,217.0" fill="#FBF2E3"/>
+<polyline points="100.4,390.0 400.0,217.0 699.6,390.0" fill="none" stroke="#E9D6BC" stroke-width="1"/>
+<g transform="matrix(-0.866,0.5,0,1,342.8,113.0)"><rect x="-8" y="-13" width="148" height="5" rx="2.5" fill="#C79A6B"/><circle cx="-9" cy="-10.5" r="4" fill="#B4804E"/><circle cx="141" cy="-10.5" r="4" fill="#B4804E"/><rect x="-4" y="-4" width="140" height="112" rx="10" fill="#FFFDF8"/><rect x="4" y="4" width="124" height="96" rx="6" fill="url(#skyG)"/><g fill="#FFFFFF" opacity="0.95"><ellipse cx="34" cy="40" rx="19" ry="9"/><ellipse cx="50" cy="37" rx="12" ry="8"/><ellipse cx="22" cy="43" rx="11" ry="6"/></g><g fill="#FFF3BC"><circle cx="104" cy="26" r="13"/></g><g stroke="#FFFDF8" stroke-width="6" stroke-linecap="round"><line x1="66" y1="4" x2="66" y2="100"/><line x1="4" y1="52" x2="128" y2="52"/></g><rect x="4" y="4" width="124" height="96" rx="6" fill="none" stroke="#E7C7A0" stroke-width="2.5"/><path d="M-8,-10 C10,14 2,64 -6,104 L-24,104 L-24,-10 Z" fill="#F0B3AC"/><path d="M140,-10 C122,16 130,66 138,104 L156,104 L156,-10 Z" fill="#F0B3AC"/><g stroke="#E29C95" stroke-width="1.4" fill="none"><path d="M-12,-8 C6,16 -2,66 -10,102"/><path d="M144,-8 C126,18 134,68 144,102"/></g></g>
+<polygon points="354.1,215.5 232.9,285.5 232.9,291.5 354.1,221.5" fill="#E5CDAF"/><polygon points="225.1,281.0 232.9,285.5 232.9,291.5 225.1,287.0" fill="#F6E5CF"/><polygon points="346.3,211.0 354.1,215.5 232.9,285.5 225.1,281.0" fill="#FFFCF6"/>
+<polygon points="224.2,276.5 212.1,283.5 212.1,295.5 224.2,288.5" fill="#C98078"/><polygon points="206.9,280.5 212.1,283.5 212.1,295.5 206.9,292.5" fill="#D9908A"/><polygon points="219.0,273.5 224.2,276.5 212.1,283.5 206.9,280.5" fill="#E8A79F"/>
+<ellipse cx="215.5" cy="276.5" rx="7" ry="5" fill="#7FC8A0"/>
+<ellipse cx="218.1" cy="271.0" rx="6" ry="4" fill="#5FAE86"/>
+<g class="hotspot" data-target="cal" data-brief="12월 일정은 9개예요. 3일 원장회의부터 시작합니다." tabindex="0" role="button" aria-label="12월 달력"><g transform="matrix(0.866,0.5,0,1,526.4,125.0)"><rect x="0" y="0" width="128" height="110" rx="8" fill="#FFFDF9" stroke="#EADAC4" stroke-width="2"/><path d="M0,8 a8,8 0 0 1 8,-8 h112 a8,8 0 0 1 8,8 v24 h-128 z" fill="#E4635B"/><text x="11" y="23" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">12월</text><text x="117" y="22" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="8" fill="#FFD9D6" text-anchor="end">DEC 2026</text><circle cx="14.0" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="30.6" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="47.2" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="63.8" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="80.4" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="97.0" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="113.6" cy="45.0" r="2.3" fill="#E6D8C8"/><circle cx="14.0" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="30.6" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="47.2" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="63.8" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="80.4" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="97.0" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="113.6" cy="57.6" r="2.3" fill="#E6D8C8"/><circle cx="14.0" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="30.6" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="47.2" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="63.8" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="80.4" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="97.0" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="113.6" cy="70.2" r="2.3" fill="#E6D8C8"/><circle cx="14.0" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="30.6" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="47.2" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="63.8" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="80.4" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="97.0" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="113.6" cy="82.8" r="2.3" fill="#E6D8C8"/><circle cx="14.0" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="30.6" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="47.2" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="63.8" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="80.4" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="97.0" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="113.6" cy="95.4" r="2.3" fill="#E6D8C8"/><circle cx="47.2" cy="70" r="5.6" fill="#F6A38B"/><circle cx="47.2" cy="70" r="2.4" fill="#fff"/><circle cx="63.8" cy="82.6" r="5.6" fill="#6C97F5"/><circle cx="63.8" cy="82.6" r="2.4" fill="#fff"/><circle cx="30.6" cy="95.2" r="5.6" fill="#E9A93C"/><circle cx="30.6" cy="95.2" r="2.4" fill="#fff"/></g></g>
+<g transform="matrix(0.866,0.5,0,1,652.9,200.0)"><g transform="rotate(5 30 26)"><rect x="0" y="3" width="60" height="52" rx="3" fill="#C9A64A" opacity="0.18"/><rect x="0" y="0" width="60" height="52" rx="3" fill="#FFE9A8"/><text x="30" y="25" text-anchor="middle" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700" fill="#D9534F">12/4</text><text x="30" y="40" text-anchor="middle" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="9" fill="#8A7530">신한 만기</text></g></g>
+
+<polyline points="400.0,44.0 372.8,64.4 345.5,84.5 318.3,103.8 291.0,122.2 263.8,139.4 236.6,155.3 209.3,169.9 182.1,183.4 154.8,195.8 127.6,207.6 100.4,219.0" fill="none" stroke="#D6BB99" stroke-width="1.8" stroke-linecap="round"/><line x1="372.8" y1="64.4" x2="372.8" y2="69.4" stroke="#D6BB99" stroke-width="1"/><circle cx="372.8" cy="76.4" r="9" fill="#FFDF8A" opacity="0.12"/><circle class="bulb" style="animation-delay:0.23s" cx="372.8" cy="75.4" r="4.4" fill="#FFDF8A"/><rect x="371.0" y="68.4" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="345.5" y1="84.5" x2="345.5" y2="89.5" stroke="#D6BB99" stroke-width="1"/><circle cx="345.5" cy="96.5" r="9" fill="#8FB8FF" opacity="0.12"/><circle class="bulb" style="animation-delay:0.46s" cx="345.5" cy="95.5" r="4.4" fill="#8FB8FF"/><rect x="343.7" y="88.5" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="318.3" y1="103.8" x2="318.3" y2="108.8" stroke="#D6BB99" stroke-width="1"/><circle cx="318.3" cy="115.8" r="9" fill="#A8E0C6" opacity="0.12"/><circle class="bulb" style="animation-delay:0.69s" cx="318.3" cy="114.8" r="4.4" fill="#A8E0C6"/><rect x="316.5" y="107.8" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="291.0" y1="122.2" x2="291.0" y2="127.2" stroke="#D6BB99" stroke-width="1"/><circle cx="291.0" cy="134.2" r="9" fill="#F3B7B0" opacity="0.12"/><circle class="bulb" style="animation-delay:0.92s" cx="291.0" cy="133.2" r="4.4" fill="#F3B7B0"/><rect x="289.2" y="126.2" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="263.8" y1="139.4" x2="263.8" y2="144.4" stroke="#D6BB99" stroke-width="1"/><circle cx="263.8" cy="151.4" r="9" fill="#C6B6F0" opacity="0.12"/><circle class="bulb" style="animation-delay:1.15s" cx="263.8" cy="150.4" r="4.4" fill="#C6B6F0"/><rect x="262.0" y="143.4" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="236.6" y1="155.3" x2="236.6" y2="160.3" stroke="#D6BB99" stroke-width="1"/><circle cx="236.6" cy="167.3" r="9" fill="#F6A38B" opacity="0.12"/><circle class="bulb" style="animation-delay:1.38s" cx="236.6" cy="166.3" r="4.4" fill="#F6A38B"/><rect x="234.8" y="159.3" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="209.3" y1="169.9" x2="209.3" y2="174.9" stroke="#D6BB99" stroke-width="1"/><circle cx="209.3" cy="181.9" r="9" fill="#FFDF8A" opacity="0.12"/><circle class="bulb" style="animation-delay:1.61s" cx="209.3" cy="180.9" r="4.4" fill="#FFDF8A"/><rect x="207.5" y="173.9" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="182.1" y1="183.4" x2="182.1" y2="188.4" stroke="#D6BB99" stroke-width="1"/><circle cx="182.1" cy="195.4" r="9" fill="#8FB8FF" opacity="0.12"/><circle class="bulb" style="animation-delay:1.84s" cx="182.1" cy="194.4" r="4.4" fill="#8FB8FF"/><rect x="180.3" y="187.4" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="154.8" y1="195.8" x2="154.8" y2="200.8" stroke="#D6BB99" stroke-width="1"/><circle cx="154.8" cy="207.8" r="9" fill="#A8E0C6" opacity="0.12"/><circle class="bulb" style="animation-delay:2.07s" cx="154.8" cy="206.8" r="4.4" fill="#A8E0C6"/><rect x="153.0" y="199.8" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="127.6" y1="207.6" x2="127.6" y2="212.6" stroke="#D6BB99" stroke-width="1"/><circle cx="127.6" cy="219.6" r="9" fill="#F3B7B0" opacity="0.12"/><circle class="bulb" style="animation-delay:2.30s" cx="127.6" cy="218.6" r="4.4" fill="#F3B7B0"/><rect x="125.8" y="211.6" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/>
+<polyline points="400.0,44.0 427.2,64.4 454.5,84.5 481.7,103.8 509.0,122.2 536.2,139.4 563.4,155.3 590.7,169.9 617.9,183.4 645.2,195.8 672.4,207.6 699.6,219.0" fill="none" stroke="#D6BB99" stroke-width="1.8" stroke-linecap="round"/><line x1="427.2" y1="64.4" x2="427.2" y2="69.4" stroke="#D6BB99" stroke-width="1"/><circle cx="427.2" cy="76.4" r="9" fill="#FFDF8A" opacity="0.12"/><circle class="bulb" style="animation-delay:0.23s" cx="427.2" cy="75.4" r="4.4" fill="#FFDF8A"/><rect x="425.4" y="68.4" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="454.5" y1="84.5" x2="454.5" y2="89.5" stroke="#D6BB99" stroke-width="1"/><circle cx="454.5" cy="96.5" r="9" fill="#8FB8FF" opacity="0.12"/><circle class="bulb" style="animation-delay:0.46s" cx="454.5" cy="95.5" r="4.4" fill="#8FB8FF"/><rect x="452.7" y="88.5" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="481.7" y1="103.8" x2="481.7" y2="108.8" stroke="#D6BB99" stroke-width="1"/><circle cx="481.7" cy="115.8" r="9" fill="#A8E0C6" opacity="0.12"/><circle class="bulb" style="animation-delay:0.69s" cx="481.7" cy="114.8" r="4.4" fill="#A8E0C6"/><rect x="479.9" y="107.8" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="509.0" y1="122.2" x2="509.0" y2="127.2" stroke="#D6BB99" stroke-width="1"/><circle cx="509.0" cy="134.2" r="9" fill="#F3B7B0" opacity="0.12"/><circle class="bulb" style="animation-delay:0.92s" cx="509.0" cy="133.2" r="4.4" fill="#F3B7B0"/><rect x="507.2" y="126.2" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="536.2" y1="139.4" x2="536.2" y2="144.4" stroke="#D6BB99" stroke-width="1"/><circle cx="536.2" cy="151.4" r="9" fill="#C6B6F0" opacity="0.12"/><circle class="bulb" style="animation-delay:1.15s" cx="536.2" cy="150.4" r="4.4" fill="#C6B6F0"/><rect x="534.4" y="143.4" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="563.4" y1="155.3" x2="563.4" y2="160.3" stroke="#D6BB99" stroke-width="1"/><circle cx="563.4" cy="167.3" r="9" fill="#F6A38B" opacity="0.12"/><circle class="bulb" style="animation-delay:1.38s" cx="563.4" cy="166.3" r="4.4" fill="#F6A38B"/><rect x="561.6" y="159.3" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="590.7" y1="169.9" x2="590.7" y2="174.9" stroke="#D6BB99" stroke-width="1"/><circle cx="590.7" cy="181.9" r="9" fill="#FFDF8A" opacity="0.12"/><circle class="bulb" style="animation-delay:1.61s" cx="590.7" cy="180.9" r="4.4" fill="#FFDF8A"/><rect x="588.9" y="173.9" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="617.9" y1="183.4" x2="617.9" y2="188.4" stroke="#D6BB99" stroke-width="1"/><circle cx="617.9" cy="195.4" r="9" fill="#8FB8FF" opacity="0.12"/><circle class="bulb" style="animation-delay:1.84s" cx="617.9" cy="194.4" r="4.4" fill="#8FB8FF"/><rect x="616.1" y="187.4" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="645.2" y1="195.8" x2="645.2" y2="200.8" stroke="#D6BB99" stroke-width="1"/><circle cx="645.2" cy="207.8" r="9" fill="#A8E0C6" opacity="0.12"/><circle class="bulb" style="animation-delay:2.07s" cx="645.2" cy="206.8" r="4.4" fill="#A8E0C6"/><rect x="643.4" y="199.8" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/><line x1="672.4" y1="207.6" x2="672.4" y2="212.6" stroke="#D6BB99" stroke-width="1"/><circle cx="672.4" cy="219.6" r="9" fill="#F3B7B0" opacity="0.12"/><circle class="bulb" style="animation-delay:2.30s" cx="672.4" cy="218.6" r="4.4" fill="#F3B7B0"/><rect x="670.6" y="211.6" width="3.6" height="3.6" rx="1" fill="#C9AE8C"/>
+<polygon points="400.0,230.0 699.6,403.0 400.0,576.0 100.4,403.0" fill="url(#floorG)"/>
+<polyline points="365.4,250.0 665.0,423.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="329.0,271.0 628.6,444.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="292.6,292.0 592.3,465.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="256.2,313.0 555.9,486.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="219.9,334.0 519.5,507.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="183.5,355.0 483.1,528.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="147.1,376.0 446.8,549.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="110.7,397.0 410.4,570.0" stroke="#E3C193" stroke-width="1" opacity="0.5"/><polyline points="439.8,253.0 140.2,426.0" stroke="#E7C79C" stroke-width="1" opacity="0.3"/><polyline points="490.1,282.0 190.4,455.0" stroke="#E7C79C" stroke-width="1" opacity="0.3"/><polyline points="540.3,311.0 240.7,484.0" stroke="#E7C79C" stroke-width="1" opacity="0.3"/><polyline points="590.5,340.0 290.9,513.0" stroke="#E7C79C" stroke-width="1" opacity="0.3"/><polyline points="640.8,369.0 341.1,542.0" stroke="#E7C79C" stroke-width="1" opacity="0.3"/><polyline points="691.0,398.0 391.3,571.0" stroke="#E7C79C" stroke-width="1" opacity="0.3"/>
+<polygon points="400.0,230.0 699.6,403.0 400.0,576.0 100.4,403.0" fill="none" stroke="#DBB88C" stroke-width="2.2"/>
+<polygon points="325.5,377.0 505.7,481.0 384.4,551.0 204.3,447.0" fill="#CFE9DC"/>
+<polygon points="325.5,387.0 488.3,481.0 384.4,541.0 221.6,447.0" fill="none" stroke="#AFD9C6" stroke-width="3" stroke-dasharray="9 7"/>
+<g class="hotspot" data-target="tip" data-brief="화분은 제가 매일 물 주고 있어요. 오늘도 초록초록하네요 🌿" tabindex="0" role="button" aria-label="화분"><ellipse cx="386.1" cy="266.0" rx="44" ry="16" fill="#C08F5F" opacity="0.2"/><polygon points="431.2,220.0 386.1,246.0 386.1,282.0 417.3,264.0" fill="#D08C84"/><polygon points="386.1,246.0 341.1,220.0 355.0,264.0 386.1,282.0" fill="#E0968E"/><polygon points="386.1,194.0 431.2,220.0 386.1,246.0 341.1,220.0" fill="#F0B6AE"/><polygon points="386.1,246.0 417.3,264.0 386.1,282.0 355.0,264.0" fill="#F0B6AE" opacity="0"/><polygon points="386.1,196.0 427.7,220.0 386.1,244.0 344.6,220.0" fill="none" stroke="#FFF0EB" stroke-width="2" opacity="0.5"/><polygon points="386.1,198.0 424.2,220.0 386.1,242.0 348.0,220.0" fill="#7A5A44"/><ellipse cx="356.1" cy="180.0" rx="15.0" ry="9.0" fill="#7FC8A0" transform="rotate(-26 356.1 180.0)"/><ellipse cx="382.1" cy="166.0" rx="17.0" ry="10.2" fill="#5FAE86" transform="rotate(4 382.1 166.0)"/><ellipse cx="412.1" cy="184.0" rx="14.0" ry="8.4" fill="#8FD3AE" transform="rotate(24 412.1 184.0)"/><ellipse cx="376.1" cy="184.0" rx="13.0" ry="7.8" fill="#6FB894" transform="rotate(-6 376.1 184.0)"/><ellipse cx="352.1" cy="204.0" rx="10.0" ry="6.0" fill="#6FB894" transform="rotate(-20 352.1 204.0)"/><ellipse cx="416.1" cy="206.0" rx="10.0" ry="6.0" fill="#7FC8A0" transform="rotate(18 416.1 206.0)"/><ellipse cx="394.1" cy="192.0" rx="11.0" ry="6.6" fill="#8FD3AE" transform="rotate(10 394.1 192.0)"/><ellipse cx="384.1" cy="150.0" rx="9.0" ry="5.4" fill="#4F9B77" transform="rotate(0 384.1 150.0)"/><path d="M386.1,220.0 C378.1,204.0 384.1,186.0 388.1,172.0" stroke="#4F9B77" stroke-width="2" fill="none"/></g>
+<polygon points="616.5,343.0 534.2,390.5 534.2,396.5 616.5,349.0" fill="#CE9A69"/><polygon points="395.7,310.5 534.2,390.5 534.2,396.5 395.7,316.5" fill="#BC8657"/><polygon points="477.9,263.0 616.5,343.0 534.2,390.5 395.7,310.5" fill="#F0C695"/><polygon points="423.4,315.5 415.6,320.0 415.6,376.0 423.4,371.5" fill="#B78150"/><polygon points="407.8,315.5 415.6,320.0 415.6,376.0 407.8,371.5" fill="#A9744A"/><polygon points="415.6,311.0 423.4,315.5 415.6,320.0 407.8,315.5" fill="#D6A475"/><polygon points="544.6,385.5 536.8,390.0 536.8,446.0 544.6,441.5" fill="#B78150"/><polygon points="529.0,385.5 536.8,390.0 536.8,446.0 529.0,441.5" fill="#A9744A"/><polygon points="536.8,381.0 544.6,385.5 536.8,390.0 529.0,385.5" fill="#D6A475"/><polygon points="484.0,280.5 476.2,285.0 476.2,341.0 484.0,336.5" fill="#B78150"/><polygon points="468.4,280.5 476.2,285.0 476.2,341.0 468.4,336.5" fill="#A9744A"/><polygon points="476.2,276.0 484.0,280.5 476.2,285.0 468.4,280.5" fill="#D6A475"/><polygon points="595.7,355.0 543.8,385.0 543.8,437.0 595.7,407.0" fill="#C08B5C"/><polygon points="495.3,357.0 543.8,385.0 543.8,437.0 495.3,409.0" fill="#B27E4E"/><polygon points="547.2,327.0 595.7,355.0 543.8,385.0 495.3,357.0" fill="#E7B887"/><polygon points="541.2,414.5 538.6,416.0 538.6,425.0 541.2,423.5" fill="#CE9A69"/><polygon points="498.7,393.0 538.6,416.0 538.6,425.0 498.7,402.0" fill="#C08B5C"/><polygon points="501.3,391.5 541.2,414.5 538.6,416.0 498.7,393.0" fill="#F5CFA3"/><rect x="514.1" y="408.0" width="9" height="3" rx="1.5" fill="#8C6136"/><polygon points="541.2,400.5 538.6,402.0 538.6,411.0 541.2,409.5" fill="#CE9A69"/><polygon points="498.7,379.0 538.6,402.0 538.6,411.0 498.7,388.0" fill="#C08B5C"/><polygon points="501.3,377.5 541.2,400.5 538.6,402.0 498.7,379.0" fill="#F5CFA3"/><rect x="514.1" y="394.0" width="9" height="3" rx="1.5" fill="#8C6136"/><polygon points="541.2,386.5 538.6,388.0 538.6,397.0 541.2,395.5" fill="#CE9A69"/><polygon points="498.7,365.0 538.6,388.0 538.6,397.0 498.7,374.0" fill="#C08B5C"/><polygon points="501.3,363.5 541.2,386.5 538.6,388.0 498.7,365.0" fill="#F5CFA3"/><rect x="514.1" y="380.0" width="9" height="3" rx="1.5" fill="#8C6136"/><polygon points="555.9,346.6 519.5,367.6 519.5,369.0 555.9,348.0" fill="#C7DAEF"/><polygon points="429.4,315.6 519.5,367.6 519.5,369.0 429.4,317.0" fill="#C7DAEF"/><polygon points="465.8,294.6 555.9,346.6 519.5,367.6 429.4,315.6" fill="#DDEAF8"/>
+<g class="hotspot" data-target="party" data-brief="송년회 준비 현황이에요. 수상자 명단과 좌석배치도가 이번 주 마감이에요!" tabindex="0" role="button" aria-label="듀얼 모니터"><polygon points="510.9,295.5 500.5,301.5 500.5,304.0 510.9,298.0" fill="#9AA6BC"/><polygon points="484.9,292.5 500.5,301.5 500.5,304.0 484.9,295.0" fill="#AAB6C9"/><polygon points="495.3,286.5 510.9,295.5 500.5,301.5 484.9,292.5" fill="#CBD4E2"/><polygon points="503.1,291.5 497.9,294.5 497.9,298.0 503.1,295.0" fill="#8794AB"/><polygon points="490.9,290.5 497.9,294.5 497.9,298.0 490.9,294.0" fill="#97A4BA"/><polygon points="496.1,287.5 503.1,291.5 497.9,294.5 490.9,290.5" fill="#B9C4D6"/><polygon points="536.8,249.0 528.2,254.0 528.2,308.0 536.8,303.0" fill="#5C677E"/><polygon points="467.5,219.0 528.2,254.0 528.2,308.0 467.5,273.0" fill="#6E7A93"/><polygon points="476.2,214.0 536.8,249.0 528.2,254.0 467.5,219.0" fill="#95A1B6"/><polygon points="471.0,225.0 524.7,256.0 524.7,300.0 471.0,269.0" fill="url(#screenG)"/><polygon points="474.3,235.1 497.7,248.6 497.7,261.6 474.3,248.1" fill="#B9D2F0"/><polygon points="474.3,253.1 488.0,261.0 488.0,273.0 474.3,265.1" fill="#CFE0F6"/><polygon points="490.4,262.4 521.1,280.1 521.1,292.1 490.4,274.4" fill="#E3EEFA"/><polygon points="574.1,332.0 563.7,338.0 563.7,340.5 574.1,334.5" fill="#9AA6BC"/><polygon points="548.1,329.0 563.7,338.0 563.7,340.5 548.1,331.5" fill="#AAB6C9"/><polygon points="558.5,323.0 574.1,332.0 563.7,338.0 548.1,329.0" fill="#CBD4E2"/><polygon points="566.3,328.0 561.1,331.0 561.1,334.5 566.3,331.5" fill="#8794AB"/><polygon points="554.2,327.0 561.1,331.0 561.1,334.5 554.2,330.5" fill="#97A4BA"/><polygon points="559.3,324.0 566.3,328.0 561.1,331.0 554.2,327.0" fill="#B9C4D6"/><polygon points="599.2,295.0 590.5,300.0 590.5,344.0 599.2,339.0" fill="#5C677E"/><polygon points="531.6,266.0 590.5,300.0 590.5,344.0 531.6,310.0" fill="#6E7A93"/><polygon points="540.3,261.0 599.2,295.0 590.5,300.0 531.6,266.0" fill="#95A1B6"/><polygon points="535.1,272.0 587.1,302.0 587.1,336.0 535.1,306.0" fill="url(#screenG)"/><polygon points="538.4,282.1 560.9,295.1 560.9,308.1 538.4,295.1" fill="#B9D2F0"/><polygon points="538.4,300.1 551.5,307.7 551.5,319.7 538.4,312.1" fill="#CFE0F6"/><polygon points="553.8,309.0 583.4,326.1 583.4,338.1 553.8,321.0" fill="#E3EEFA"/></g>
+<polygon points="529.9,342.0 509.1,354.0 509.1,357.6 529.9,345.6" fill="#43506A"/><polygon points="439.8,314.0 509.1,354.0 509.1,357.6 439.8,317.6" fill="#4C5A74"/><polygon points="460.6,302.0 529.9,342.0 509.1,354.0 439.8,314.0" fill="#5E6C86"/><polygon points="461.5,305.3 464.8,307.2 464.8,307.0 461.5,305.1" fill="#98A5BC"/><polygon points="467.2,308.6 470.5,310.5 470.5,310.3 467.2,308.4" fill="#98A5BC"/><polygon points="472.9,311.9 476.2,313.8 476.2,313.6 472.9,311.7" fill="#98A5BC"/><polygon points="478.6,315.2 481.9,317.1 481.9,316.9 478.6,315.0" fill="#98A5BC"/><polygon points="484.4,318.5 487.6,320.4 487.6,320.2 484.4,318.3" fill="#98A5BC"/><polygon points="490.1,321.8 493.4,323.7 493.4,323.5 490.1,321.6" fill="#98A5BC"/><polygon points="495.8,325.1 499.1,327.0 499.1,326.8 495.8,324.9" fill="#98A5BC"/><polygon points="501.5,328.4 504.8,330.3 504.8,330.1 501.5,328.2" fill="#98A5BC"/><polygon points="507.2,331.7 510.5,333.6 510.5,333.4 507.2,331.5" fill="#98A5BC"/><polygon points="512.9,335.0 516.2,336.9 516.2,336.7 512.9,334.8" fill="#98A5BC"/><polygon points="518.6,338.3 521.9,340.2 521.9,340.0 518.6,338.1" fill="#98A5BC"/><polygon points="456.1,308.4 459.4,310.3 459.4,310.1 456.1,308.2" fill="#98A5BC"/><polygon points="461.8,311.7 465.1,313.6 465.1,313.4 461.8,311.5" fill="#98A5BC"/><polygon points="467.5,315.0 470.8,316.9 470.8,316.7 467.5,314.8" fill="#98A5BC"/><polygon points="473.3,318.3 476.6,320.2 476.6,320.0 473.3,318.1" fill="#98A5BC"/><polygon points="479.0,321.6 482.3,323.5 482.3,323.3 479.0,321.4" fill="#98A5BC"/><polygon points="484.7,324.9 488.0,326.8 488.0,326.6 484.7,324.7" fill="#98A5BC"/><polygon points="490.4,328.2 493.7,330.1 493.7,329.9 490.4,328.0" fill="#98A5BC"/><polygon points="496.1,331.5 499.4,333.4 499.4,333.2 496.1,331.3" fill="#98A5BC"/><polygon points="501.8,334.8 505.1,336.7 505.1,336.5 501.8,334.6" fill="#98A5BC"/><polygon points="507.6,338.1 510.9,340.0 510.9,339.8 507.6,337.9" fill="#98A5BC"/><polygon points="513.3,341.4 516.6,343.3 516.6,343.1 513.3,341.2" fill="#98A5BC"/><polygon points="450.7,311.5 454.0,313.4 454.0,313.2 450.7,311.3" fill="#98A5BC"/><polygon points="456.5,314.8 459.8,316.7 459.8,316.5 456.5,314.6" fill="#98A5BC"/><polygon points="462.2,318.1 465.5,320.0 465.5,319.8 462.2,317.9" fill="#98A5BC"/><polygon points="467.9,321.4 471.2,323.3 471.2,323.1 467.9,321.2" fill="#98A5BC"/><polygon points="473.6,324.7 476.9,326.6 476.9,326.4 473.6,324.5" fill="#98A5BC"/><polygon points="479.3,328.0 482.6,329.9 482.6,329.7 479.3,327.8" fill="#98A5BC"/><polygon points="485.0,331.3 488.3,333.2 488.3,333.0 485.0,331.1" fill="#98A5BC"/><polygon points="490.8,334.6 494.1,336.5 494.1,336.3 490.8,334.4" fill="#98A5BC"/><polygon points="496.5,337.9 499.8,339.8 499.8,339.6 496.5,337.7" fill="#98A5BC"/><polygon points="502.2,341.2 505.5,343.1 505.5,342.9 502.2,341.0" fill="#98A5BC"/><polygon points="507.9,344.5 511.2,346.4 511.2,346.2 507.9,344.3" fill="#98A5BC"/>
+<g class="hotspot" data-target="money" data-brief="12/4 신한카드 리볼빙 약정 만기예요. 서류에 빨간 표시 해뒀어요." tabindex="0" role="button" aria-label="책상 위 서류"><polygon points="549.0,319.4 526.4,332.4 526.4,335.0 549.0,322.0" fill="#D9C9B0"/><polygon points="497.0,315.4 526.4,332.4 526.4,335.0 497.0,318.0" fill="#E7DAC4"/><polygon points="519.5,302.4 549.0,319.4 526.4,332.4 497.0,315.4" fill="#F1E5D2"/><polygon points="555.0,317.3 532.5,330.3 532.5,332.9 555.0,319.9" fill="#E3D5BE"/><polygon points="503.1,313.3 532.5,330.3 532.5,332.9 503.1,315.9" fill="#F4EADA"/><polygon points="525.6,300.3 555.0,317.3 532.5,330.3 503.1,313.3" fill="#FFFDF7"/><line x1="525.6" y1="305.2" x2="546.4" y2="317.2" stroke="#DACDB6" stroke-width="1.3"/><line x1="521.2" y1="307.7" x2="542.0" y2="319.7" stroke="#DACDB6" stroke-width="1.3"/><line x1="516.9" y1="310.2" x2="537.7" y2="322.2" stroke="#DACDB6" stroke-width="1.3"/><path d="M538.6,320.6 l15,-9 l8,4.6 l-15,9 z" fill="#E4635B"/></g>
+<g class="hotspot" data-target="food" data-brief="오늘 09:00 이타닉 가든 1월 예약 오픈이에요. 08:50에 커피 들고 대기해요 ☕" tabindex="0" role="button" aria-label="커피 머그"><ellipse cx="561.1" cy="357.0" rx="11.0" ry="6.0" fill="#EFE7D9" opacity="0.9"/><path d="M570.6,343.0 c11,1 11,10 0,11" fill="none" stroke="#EFE7D9" stroke-width="3.6" stroke-linecap="round"/><path d="M551.1,339.0 L551.1,357.0 A10.0,5.4 0 0 0 571.1,357.0 L571.1,339.0 Z" fill="#FFFDF9"/><path d="M551.1,339.0 L551.1,357.0 A10.0,5.4 0 0 0 571.1,357.0 L571.1,339.0" fill="none" stroke="#E6DCCA" stroke-width="1"/><rect x="552.1" y="342.0" width="18.0" height="7" rx="2" fill="#F7D28A" opacity="0.55"/><ellipse cx="561.1" cy="339.0" rx="10.0" ry="5.4" fill="#F6F0E4" stroke="#E1D7C5" stroke-width="1"/><ellipse cx="561.1" cy="339.4" rx="7.4" ry="4.1" fill="#B07A44"/><path class="steam" style="animation-delay:0.0s" d="M558.1,332.0 c-7,-8 5,-11 0,-19" fill="none" stroke="#D5C9B8" stroke-width="2" stroke-linecap="round"/><path class="steam" style="animation-delay:0.7s" d="M562.1,332.0 c-7,-8 5,-11 0,-19" fill="none" stroke="#D5C9B8" stroke-width="2" stroke-linecap="round"/><path class="steam" style="animation-delay:1.4s" d="M565.1,332.0 c-7,-8 5,-11 0,-19" fill="none" stroke="#D5C9B8" stroke-width="2" stroke-linecap="round"/></g>
+<g class="hotspot" data-target="travel" data-brief="12/23 오사카·교토 여행 D-22! 숙소 3건은 끝났고, 항공권이 아직이에요." tabindex="0" role="button" aria-label="여행 가방"><ellipse cx="218.1" cy="391.0" rx="58" ry="19" fill="#C08F5F" opacity="0.22"/><polygon points="282.2,296.0 221.6,331.0 221.6,421.0 282.2,386.0" fill="#C68443"/><polygon points="155.8,293.0 221.6,331.0 221.6,421.0 155.8,383.0" fill="#D4924F"/><polygon points="216.4,258.0 282.2,296.0 221.6,331.0 155.8,293.0" fill="#F2B368"/><polygon points="282.2,296.0 221.6,331.0 221.6,345.0 282.2,310.0" fill="#EFC98F"/><polygon points="167.9,302.0 176.6,307.0 176.6,391.0 167.9,386.0" fill="#B9743B"/><polygon points="228.5,265.0 237.2,270.0 176.6,305.0 167.9,300.0" fill="#F7C98E"/><polygon points="197.4,319.0 206.0,324.0 206.0,408.0 197.4,403.0" fill="#B9743B"/><polygon points="258.0,282.0 266.6,287.0 206.0,322.0 197.4,317.0" fill="#F7C98E"/><path d="M209.5,292.0 c4,-22 24,-22 26,0" fill="none" stroke="#9B6634" stroke-width="5" stroke-linecap="round"/><path d="M209.5,292.0 c4,-22 24,-22 26,0" fill="none" stroke="#C0844A" stroke-width="2.4" stroke-linecap="round"/><circle cx="166.2" cy="385.0" r="5.4" fill="#4A4450"/><circle cx="219.9" cy="416.0" r="5.4" fill="#4A4450"/><circle cx="266.6" cy="319.0" r="7.4" fill="#8FB8FF"/><circle cx="266.6" cy="319.0" r="3.4" fill="#fff" opacity="0.85"/><circle cx="251.0" cy="372.0" r="6" fill="#F3B7B0"/><rect x="231.2" y="354.0" width="12" height="8" rx="2" fill="#A8E0C6"/><line x1="218.1" y1="333.0" x2="214.1" y2="345.0" stroke="#9B6634" stroke-width="1.4"/><rect x="208.1" y="344.0" width="13" height="8" rx="2" fill="#FFF3C4" stroke="#D9B96A"/></g>
+<g class="hotspot" data-target="tip" tabindex="0" role="button" aria-label="비서 캐릭터"><g transform="translate(309.9,478.0)"><ellipse cx="309.9" cy="481.0" rx="48" ry="14" fill="#B08A5E" opacity="0.24"/><g class="pickle"><ellipse cx="-18" cy="-4" rx="15" ry="8.5" fill="#3E5BA9"/><ellipse cx="18" cy="-4" rx="15" ry="8.5" fill="#3E5BA9"/><rect x="-46" y="-126" width="18" height="120" rx="9" fill="url(#skin)"/><rect x="28" y="-126" width="18" height="120" rx="9" fill="url(#skin)"/><rect x="-46" y="-68" width="92" height="15" rx="7.5" fill="#4E7DEA"/><rect x="-46" y="-23" width="92" height="17" rx="8" fill="#4E7DEA"/><rect x="-42.5" y="-120" width="5" height="102" rx="2.5" fill="#FFFFFF" opacity="0.38"/><rect x="33.5" y="-120" width="3" height="98" rx="1.5" fill="#FFFFFF" opacity="0.16"/><g class="eyes"><ellipse class="eye" cx="-14" cy="-98" rx="5.4" ry="7.4" fill="#26324F"/><ellipse class="eye" cx="14" cy="-98" rx="5.4" ry="7.4" fill="#26324F"/><circle cx="-12.4" cy="-100.6" r="1.9" fill="#FFFFFF"/><circle cx="15.6" cy="-100.6" r="1.9" fill="#FFFFFF"/></g><path d="M-6.5,-86 q6.5,6.5 13,0" fill="none" stroke="#26324F" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="-26" cy="-90" rx="6.6" ry="3.9" fill="#F08585" opacity="0.5"/><ellipse cx="26" cy="-90" rx="6.6" ry="3.9" fill="#F08585" opacity="0.5"/><path d="M0,-61 l-11.5,-6.5 v13 z" fill="#E4635B"/><path d="M0,-61 l11.5,-6.5 v13 z" fill="#E4635B"/><circle cx="0" cy="-61" r="3.6" fill="#C9483F"/><path d="M45,-80 q18,-4 23,-23" fill="none" stroke="#5C86EA" stroke-width="7" stroke-linecap="round"/><circle cx="69" cy="-105" r="7" fill="#6C97F5"/><path d="M-45,-78 q-16,3 -21,13" fill="none" stroke="#5C86EA" stroke-width="7" stroke-linecap="round"/><circle cx="-67" cy="-63" r="7" fill="#6C97F5"/></g></g></g></svg></div>
+      <div class="say" id="say">
+        <span class="say-av" aria-hidden="true">ㅂ</span>
+        <p id="sayText">좋은 아침이에요! 오늘 09:00에 이타닉 가든 1월 예약이 열려요. 08:50에 대기 시작할게요.</p>
+      </div>
+      <div class="room-nav" id="roomNav">
+        <span class="lbl">방 안에서 바로가기</span>
+        <button class="chip" type="button" data-jump="cal">📅 달력 · 12월 일정</button>
+        <button class="chip" type="button" data-jump="party">🖥 모니터 · 송년회</button>
+        <button class="chip" type="button" data-jump="travel">💼 가방 · 여행</button>
+        <button class="chip" type="button" data-jump="money">📄 서류 · 카드</button>
+        <button class="chip" type="button" data-jump="food">☕ 머그 · 식당 감시</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="dday-grid" id="ddayGrid"></div>
+      <div class="card progress">
+        <div class="pt"><span>정리 현황</span><b id="pcNum">0 / 0</b></div>
+        <div class="track"><i id="pcBar"></i></div>
+        <p class="ps" id="pcSub">완료한 항목은 이 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="filters" aria-label="필터">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="searchrow">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B3147" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="q" type="search" placeholder="검색 — 예약, 송년회, 리볼빙, 항공권…" autocomplete="off">
+      </label>
+      <div class="seg" id="seg">
+        <button type="button" data-status="all" class="on">전체</button>
+        <button type="button" data-status="todo">미완료</button>
+        <button type="button" data-status="done">완료</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="sections"></main>
+
+  <footer class="foot-note">
+    <span><b>2026년 12월 1일 기준</b> · 체크 표시는 이 브라우저에만 저장되고 어디에도 전송되지 않아요.</span>
+    <button class="mini" type="button" id="resetBtn">완료 표시 초기화</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= 데이터 ================= */
+  var SECTIONS = [
+    {
+      id:"food", name:"식당 감시", icon:"🍽️", tone:"amber", toneClass:"t-amber",
+      acc:"#D9962F", acc50:"#FCF3E1",
+      blurb:"캐치테이블 · 2인 / 런치 / 수요일 점심 최우선 · 12/23~27 제외 · 두 곳 모두 예약금 0원",
+      items:[
+        {
+          id:"eatanic-dec", title:"이타닉 가든 — 12월 취소표 감시",
+          pill:{text:"감시 중", tone:"live"},
+          facts:[["대상","12월 2인 런치 (전 영업일)"],["조건","수요일 점심 최우선 · 12/23~27 제외"],["방식","매시간 취소표 확인"],["매장","역삼 조선팰리스 36층 · 월·화 휴무"],["예약금","0원 · 2일 전까지 무료 취소"]],
+          note:"수요일 2인 런치가 열리면 바로 예약하고, 다른 요일은 먼저 여쭤볼게요.",
+          link:{text:"캐치테이블에서 보기", url:"https://app.catchtable.co.kr/ct/shop/eatanicgarden"}
+        },
+        {
+          id:"eatanic-jan", title:"이타닉 가든 — 1월 예약 오픈",
+          pill:{text:"오늘 09:00", tone:"urgent"}, date:"2026-12-01", live:true,
+          facts:[["오픈","<b>12/1(화) 09:00 정각</b>"],["대기","08:50부터 접속 대기"],["순서","1/6 → 1/13 → 1/20 → 1/27 (수요일 런치)"],["인원","2인"]],
+          note:"정각에 열려요. 08:50에 들어가 대기하다 09:00에 1/6 수요일 런치부터 시도합니다. 예약되면 바로 알려드릴게요.",
+          link:{text:"캐치테이블에서 보기", url:"https://app.catchtable.co.kr/ct/shop/eatanicgarden"}
+        },
+        {
+          id:"imok-dec", title:"IMOK Smoke Dining — 12월 취소표 감시",
+          pill:{text:"감시 중", tone:"live"},
+          facts:[["대상","12월 2인 런치·디너"],["조건","수요일 점심 우선 · 12/23~27 제외"],["방식","매시간 취소표 확인"],["매장","신사 · 일·월 휴무 · 테이스팅 1인 16만 원"],["예약금","0원"]],
+          note:"매장 화면에 '예약 가능'이 보여도 3인 이상 좌석일 수 있어요. '예약 가능 날짜 찾기'에서 2인 기준으로 확인합니다.",
+          link:{text:"캐치테이블에서 보기", url:"https://app.catchtable.co.kr/ct/shop/imok"}
+        },
+        {
+          id:"imok-jan", title:"IMOK Smoke Dining — 1월 예약 오픈",
+          pill:{text:"12/10 13:00", tone:"soon"}, date:"2026-12-10",
+          facts:[["오픈","12/10(목) 13:00 정각"],["순서","1/6 → 1/13 → 1/20 → 1/27 (수요일 점심)"],["인원","2인"]],
+          note:"13:00 정각 오픈. 이타닉과 같은 방식으로 2인 기준 확인 후 진행합니다."
+        }
+      ],
+      foot:"예약금은 두 곳 모두 0원이고, 결제나 본인인증이 필요한 순간에는 먼저 여쭙고 진행합니다."
+    },
+    {
+      id:"party", name:"송년회", icon:"🎉", tone:"violet", toneClass:"t-violet",
+      acc:"#7156CE", acc50:"#F0ECFB",
+      blurb:"12/21(월) 18:00 · 전지점 송년의 밤 · TF 운영·행사총괄 + 당일 진행자(원장님과 식순 진행)",
+      items:[
+        {
+          id:"party-awards", title:"우수사원 · VIP어워드 수상자 명단",
+          pill:{text:"이번 주", tone:"urgent"},
+          facts:[["상태","아직 공란"],["마감","12월 1주 확정"],["연동","좌석배치도 · 식순 · 상패"]],
+          note:"명단이 확정돼야 좌석과 식순이 같이 정리됩니다. 초안을 받으면 정리해서 올려둘게요."
+        },
+        {
+          id:"party-seating", title:"좌석배치도",
+          pill:{text:"이번 주", tone:"urgent"},
+          facts:[["상태","작성 전"],["기준","지점 · 직군 · 수상자"],["마감","12월 1주"]],
+          note:"수상자 명단이 나오면 배치안을 바로 잡을 수 있어요."
+        },
+        {
+          id:"party-sponsor", title:"후원사 14곳",
+          pill:{text:"진행 중", tone:"info"},
+          facts:[["확정","14곳"],["미정","한국MSD 금액"],["영상","홍보영상 9곳 미도착"]],
+          note:"MSD 금액이 확정되면 총액과 감사 명단 표기를 맞추고, 영상 9곳은 상영 순서대로 취합합니다."
+        },
+        {
+          id:"party-talent", title:"장기자랑 6팀 · MR 음원",
+          pill:{text:"진행 중", tone:"info"},
+          facts:[["확정","6팀 (서초팀 포함)"],["필요","MR 음원 취합"],["다음","재생 목록 정리"]],
+          note:"음원을 한 폴더에 모아 순서대로 재생 목록을 만들면 당일 진행이 편해요."
+        },
+        {
+          id:"party-notice", title:"진료시간 변경 안내문 공지",
+          pill:{text:"12/7(월)", tone:"soon"}, date:"2026-12-07",
+          facts:[["일시","12/7(월)"],["채널","온 · 오프라인 동시"],["대상","전지점"]],
+          note:"안내문 초안을 12/7 전에 확정해 오프라인 게시와 온라인 공지를 같은 날 올립니다."
+        },
+        {
+          id:"party-sheet", title:"공유 시트 권한 점검 — 「2026 송년회」",
+          pill:{text:"점검", tone:"check"},
+          facts:[["확인","'링크가 있는 누구나 편집 가능' 여부"],["이유","외부 유출 · 오편집 방지"],["방법","공유 설정 → 권한 확인"]],
+          note:"편집이 열려 있으면 '보기'로 낮추고 담당자만 편집하도록 바꾸는 게 안전해요."
+        }
+      ],
+      foot:"당일은 18:00 시작, 식순 진행은 원장님과 함께 봅니다."
+    },
+    {
+      id:"travel", name:"여행", icon:"✈️", tone:"blue", toneClass:"t-blue",
+      acc:"#4A79E8", acc50:"#EDF2FF",
+      blurb:"12/23(수)~27(일) 오사카·교토 · 숙소 3건 확정 · 남은 건 항공권과 Visit Japan Web",
+      items:[
+        {
+          id:"stay-osaka", title:"스위소텔 난카이 오사카", pre:true,
+          pill:{text:"확정", tone:"done"},
+          facts:[["기간","12/23~25 (2박)"],["예약번호","예약 확정 · 비공개"],["객실","스위스 어드밴티지 트윈"],["인원","성인 2 + 어린이 1"]]
+        },
+        {
+          id:"stay-kyoto", title:"머큐어 교토 스테이션", pre:true,
+          pill:{text:"확정", tone:"done"},
+          facts:[["기간","12/25~27 (2박)"],["예약번호","예약 확정 · 비공개"],["객실","할리우드 트윈(침대 붙임) 확정"],["잔금","¥23,838 현장 결제"]],
+          note:"호텔 담당자가 트윈 배치를 확정해 회신했어요."
+        },
+        {
+          id:"stay-lxr", title:"교토 LXR Hotels & Resorts", pre:true,
+          pill:{text:"확정", tone:"done"},
+          facts:[["체크인","12/27"],["확인번호","비공개"],["상태","확인서 수신 (8/28)"]],
+          note:"박수와 체크아웃 날짜는 확인서 원문에서 한 번 더 확인해 둘게요."
+        },
+        {
+          id:"trip-date", title:"여행 마지막 날짜 확인",
+          pill:{text:"확인", tone:"check"},
+          facts:[["숙소","12/27까지 (LXR 체크인)"],["캘린더","12/23~28로 등록"],["정할 것","12/27 귀국인지 28일 귀국인지"]],
+          note:"캘린더와 숙소 마지막 날이 하루 달라요. 항공권을 예매하기 전에 이 날짜만 확정하면 좋습니다."
+        },
+        {
+          id:"flight", title:"항공권 예매",
+          pill:{text:"미확인", tone:"urgent"},
+          facts:[["상태","왕복 항공권 아직 미확인"],["구간","인천 ↔ 오사카(간사이)"],["필요","시간·수하물 기준 비교"]],
+          note:"아직 예매 내역이 확인되지 않았어요. 후보를 3개로 추려 가격·시간과 함께 여쭙고, 확인받은 뒤 예약할게요."
+        },
+        {
+          id:"vjw", title:"Visit Japan Web 등록",
+          pill:{text:"출발 전", tone:"info"},
+          facts:[["대상","가족 전원"],["필요","여권 · 항공편 정보"],["시점","출발 전 등록"]],
+          note:"항공권이 확정되면 편명과 좌석 정보로 한 번에 등록할 수 있어요."
+        }
+      ],
+      foot:"결제가 필요한 단계(항공권 등)는 여쭌 다음에 진행합니다."
+    },
+    {
+      id:"money", name:"카드 · 혜택", icon:"💳", tone:"mint", toneClass:"t-amber",
+      acc:"#2E9C7F", acc50:"#E6F6F0",
+      blurb:"이번 주에 정리하면 좋은 결제·혜택 4건",
+      items:[
+        {
+          id:"shinhan", title:"신한카드 리볼빙 약정 만기",
+          pill:{text:"D-3", tone:"urgent"}, date:"2026-12-04", ddpill:true,
+          facts:[["만기","2026-12-04(금)"],["자동연장 시","연 14.9% · 최소결제비율 10%"],["이력","최근 12개월 이월 없음 → 해지 불이익 없음"],["상태","11/14 해지 요청 후 SOL페이 인증코드 만료로 보류"]],
+          note:"만기 전에 해지 여부만 정하면 됩니다. 해지로 가면 SOL페이 코드를 새로 받아(유효 10분) 바로 처리할게요."
+        },
+        {
+          id:"citi", title:"씨티카드 리볼빙 전환 잔액",
+          pill:{text:"11/26 기준", tone:"info"},
+          facts:[["잔액","<b>약 360만 원</b>"],["수수료율","연 6.90%"],["결제일","매월 25일"]],
+          note:"다음 명세서에서 잔액과 수수료가 줄었는지 확인해 두겠습니다."
+        },
+        {
+          id:"accor", title:"ALL Accor Suite Night Upgrade 2장",
+          pill:{text:"12/31 소멸", tone:"urgent"}, date:"2026-12-31",
+          facts:[["보유","2장"],["소멸","2026-12-31"],["조건","12/31까지 예약하면 내년 숙박에 사용 가능"]],
+          note:"12/31 전에 예약만 걸어두면 내년 숙박에 쓸 수 있어요. 연말 하이원이나 내년 여행에 붙일지 정하면 됩니다."
+        },
+        {
+          id:"findmykids", title:"Findmykids 연 구독 · 이메일 인증",
+          pill:{text:"확인", tone:"check"},
+          facts:[["결제","₩28,300 / 년 (결제 완료)"],["상태","이메일 인증 미완료"],["영향","인증 전 일부 기능 제한"]],
+          note:"인증 메일을 다시 받아 링크만 누르면 끝나요. 필요하면 메일함을 확인해 알려드릴게요."
+        }
+      ],
+      foot:"금액이 움직이는 일은 결정을 받은 뒤에만 진행합니다."
+    },
+    {
+      id:"cal", name:"12월 일정", icon:"📅", tone:"amber", toneClass:"t-amber",
+      acc:"#D9962F", acc50:"#FCF3E1",
+      blurb:"캘린더에 잡힌 12월 일정 9건 · 날짜를 누르면 그날 일정만 보여요",
+      items:[
+        {id:"c1203", kind:"cal", title:"원장회의", when:"12/3 (목)", time:"19:00", sub:"외부 지점", date:"2026-12-03"},
+        {id:"c1206", kind:"cal", title:"김장", when:"12/6 (일)", time:"08:00", sub:"", date:"2026-12-06"},
+        {id:"c1207", kind:"cal", title:"수의사 회의", when:"12/7 (월)", time:"13:00", sub:"송년회 진료시간 변경 공지", date:"2026-12-07"},
+        {id:"c1208", kind:"cal", title:"아이 공연", when:"12/8 (화)", time:"16:00", sub:"", date:"2026-12-08"},
+        {id:"c1209", kind:"cal", title:"정수기 점검", when:"12/9 (수)", time:"08:40", sub:"", date:"2026-12-09"},
+        {id:"c1214", kind:"cal", title:"아이 크리스마스 콘서트", when:"12/14 (월)", time:"10:00", sub:"", date:"2026-12-14"},
+        {id:"c1221", kind:"cal", title:"아이 치과 · 전지점 송년회", when:"12/21 (월)", time:"16:30 / 18:00", sub:"치과 → 송년의 밤", date:"2026-12-21"},
+        {id:"c1223", kind:"cal", title:"일본여행 (오사카·교토)", when:"12/23 (수)~28 (월)", time:"", sub:"숙소는 12/27까지", date:"2026-12-23", end:"2026-12-28"},
+        {id:"c1230", kind:"cal", title:"하이원 리조트", when:"12/30 (수)~1/3 (일)", time:"", sub:"", date:"2026-12-30", end:"2027-01-03"}
+      ],
+      foot:"일정은 기기 캘린더 기준입니다. 바뀌는 게 있으면 알려주세요."
+    }
+  ];
+
+  var TIPS = [
+    "오늘 09:00에 이타닉 가든 1월 예약이 열려요. 08:50에 대기 시작합니다.",
+    "송년회 수상자 명단과 좌석배치도는 이번 주가 마감이에요.",
+    "신한카드 리볼빙 약정이 12/4에 만기예요. 해지 여부만 정해주세요.",
+    "12/23 오사카·교토 여행 — 숙소 3건은 끝났고 항공권이 남았어요.",
+    "12월 일정은 9건이에요. 6일 김장, 8일 아이 공연부터 챙길게요.",
+    "결정이 필요한 것만 모아뒀어요. 나머지는 제가 정리해둘게요."
+  ];
+
+  var DDAYS = [
+    {tone:"t-red", cat:"food", label:"오늘 09:00", title:"이타닉 가든 1월 오픈", sub:"08:50 대기 → 1/6 수요일 런치", date:"2026-12-01", live:true},
+    {tone:"t-amber", cat:"money", label:"12/4 (금)", title:"신한 리볼빙 약정 만기", sub:"자동연장 시 연 14.9%", date:"2026-12-04"},
+    {tone:"t-violet", cat:"party", label:"12/21 (월) 18:00", title:"전지점 송년의 밤", sub:"TF 운영 · 당일 진행", date:"2026-12-21"},
+    {tone:"t-blue", cat:"travel", label:"12/23 (수)", title:"오사카 · 교토 가족여행", sub:"숙소 3건 확정 · 항공권 남음", date:"2026-12-23"}
+  ];
+
+  /* ================= 상태 ================= */
+  var KEY = "pickle-office-v1";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ done = {}; }
+  SECTIONS.forEach(function(s){ s.items.forEach(function(it){ if(it.pre){ done[it.id] = true; } }); });
+
+  var state = { cat:"all", q:"", status:"all", day:null };
+  var OPEN_AT = Date.parse("2026-12-01T09:00:00+09:00");
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+  function el(id){ return document.getElementById(id); }
+
+  /* ================= 날짜 ================= */
+  function kstNow(){
+    // 로컬 타임존과 무관하게 항상 KST 벽시계 (UTC 게터로 읽는다)
+    return new Date(Date.now() + 9 * 3600000);
+  }
+  function dayNum(iso){
+    var p = iso.split("-").map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000;
+  }
+  function todayNum(){ var t = kstNow(); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) / 86400000; }
+  function ddayOf(iso){ return Math.round(dayNum(iso) - todayNum()); }
+  function ddayText(iso){
+    var n = ddayOf(iso);
+    if(n === 0) return "오늘";
+    if(n > 0) return "D-" + n;
+    return "D+" + Math.abs(n);
+  }
+
+  /* ================= 헤더 ================= */
+  function paintHeader(){
+    var t = kstNow();
+    var wd = ["일","월","화","수","목","금","토"][t.getUTCDay()];
+    el("todayLine").textContent = t.getUTCFullYear() + "년 " + (t.getUTCMonth()+1) + "월 " + t.getUTCDate() + "일 " + wd + "요일";
+  }
+  function two(n){ return n < 10 ? "0" + n : "" + n; }
+  function paintClock(){
+    var t = kstNow();
+    el("clock").textContent = two(t.getUTCHours()) + ":" + two(t.getUTCMinutes()) + ":" + two(t.getUTCSeconds());
+    var live = document.querySelectorAll("[data-cd]");
+    var diff = OPEN_AT - Date.now();
+    var txt;
+    if(diff > 0){
+      var hh = Math.floor(diff / 3600000), mm = Math.floor(diff % 3600000 / 60000), ss = Math.floor(diff % 60000 / 1000);
+      txt = "오픈까지 " + (hh > 0 ? hh + "시간 " : "") + two(mm) + "분 " + two(ss) + "초";
+      for(var i=0;i<live.length;i++){ live[i].textContent = txt; live[i].className = "live"; }
+    } else {
+      txt = "오픈 시각이 지났어요 · 예약 여부 확인";
+      for(var j=0;j<live.length;j++){ live[j].textContent = txt; live[j].className = "live off"; }
+    }
+  }
+
+  /* ================= D-day 카드 ================= */
+  function renderDday(){
+    var box = el("ddayGrid");
+    box.innerHTML = DDAYS.map(function(d){
+      var pill = d.date === "2026-12-01" ? "오늘" : ddayText(d.date);
+      return '<div class="dday ' + d.tone + '" data-jump="' + d.cat + '" role="button" tabindex="0">' +
+        '<i class="bar"></i>' +
+        '<div class="top"><span class="lab">' + d.label + '</span><span class="dd">' + pill + '</span></div>' +
+        '<h3>' + d.title + '</h3>' +
+        '<p>' + d.sub + '</p>' +
+        (d.live ? '<div class="live" data-cd>' + '오픈까지 계산 중…' + '</div>' : '') +
+      '</div>';
+    }).join("");
+  }
+
+  /* ================= 아이템 ================= */
+  function factsHTML(f){
+    if(!f) return "";
+    return '<dl class="facts">' + f.map(function(p){
+      return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>';
+    }).join("") + '</dl>';
+  }
+  function calItemHTML(it){
+    var isDone = !!done[it.id];
+    return '<article class="item wide' + (isDone ? " done" : "") + '" data-id="' + it.id + '">' +
+      '<button class="tick" type="button" role="checkbox" aria-checked="' + isDone + '" aria-label="완료 표시"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.4 12 13 4.6"/></svg></button>' +
+      '<div class="body">' +
+        '<div class="r1"><h3>' + it.title + '</h3>' +
+          '<span class="pill ' + (it.kind === "cal" ? "p-soon" : "p-info") + '">' + it.when + '</span></div>' +
+        '<div class="facts"><div><dt>시간</dt><dd>' + (it.time || "종일") + (it.sub ? " · " + it.sub : "") + '</dd></div></div>' +
+      '</div></article>';
+  }
+  function itemHTML(it){
+    if(it.kind === "cal") return calItemHTML(it);
+    var isDone = !!done[it.id];
+    var pill = it.pill || {text:"", tone:"info"};
+    return '<article class="item' + (isDone ? " done" : "") + '" data-id="' + it.id + '">' +
+      '<button class="tick" type="button" role="checkbox" aria-checked="' + isDone + '" aria-label="완료 표시"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.4 12 13 4.6"/></svg></button>' +
+      '<div class="body">' +
+        '<div class="r1"><h3>' + it.title + '</h3><span class="pill p-' + pill.tone + '">' + (it.ddpill && it.date ? ddayText(it.date) : pill.text) + '</span></div>' +
+        factsHTML(it.facts) +
+        (it.live ? '<div class="live" data-cd style="margin-top:8px">오픈까지 계산 중…</div>' : '') +
+        (it.note ? '<p class="note">' + it.note + '</p>' : '') +
+        (it.link ? '<a class="lnk" href="' + it.link.url + '" target="_blank" rel="noopener">' + it.link.text + ' ↗</a>' : '') +
+      '</div></article>';
+  }
+
+  function match(it, sec){
+    var isDone = !!done[it.id];
+    if(state.status === "todo" && isDone) return false;
+    if(state.status === "done" && !isDone) return false;
+    if(state.q){
+      var hay = [it.title, it.note || "", it.when || "", it.time || "", it.sub || ""].join(" ");
+      if(it.facts) it.facts.forEach(function(p){ hay += " " + p[0] + " " + p[1].replace(/<[^>]+>/g,""); });
+      if(hay.toLowerCase().indexOf(state.q.toLowerCase()) < 0) return false;
+    }
+    if(state.day){
+      if(sec.id !== "cal") return false;
+      var a = dayNum(it.date), b = it.end ? dayNum(it.end) : a;
+      var t = dayNum(state.day);
+      if(t < a || t > b) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    var host = el("sections");
+    var html = "";
+    SECTIONS.forEach(function(sec){
+      if(state.cat !== "all" && state.cat !== sec.id) return;
+      if(state.day && sec.id !== "cal") return;
+      var items = sec.items.filter(function(it){ return match(it, sec); });
+      if(!items.length) return;
+      var total = sec.items.length;
+      var doneN = sec.items.filter(function(i){ return !!done[i.id]; }).length;
+      html += '<section class="sec" id="sec-' + sec.id + '" style="--acc:' + sec.acc + ';--acc-50:' + sec.acc50 + '">' +
+        '<div class="sec-head"><span class="sec-ico">' + sec.icon + '</span><h2>' + sec.name + '</h2>' +
+        '<span class="meta">' + doneN + ' / ' + total + ' 완료</span></div>' +
+        '<p class="sec-blurb">' + sec.blurb + '</p>' +
+        '<div class="list">' + items.map(itemHTML).join("") +
+        (sec.foot ? '<p class="foot">🌱 ' + sec.foot + '</p>' : '') +
+        '</div></section>';
+    });
+    if(!html){
+      html = '<div class="empty">조건에 맞는 항목이 없어요. 검색어를 지우거나 다른 탭을 눌러보세요.</div>';
+    }
+    host.innerHTML = html;
+    var cs = document.querySelector("#sec-cal");
+    if(cs){
+      var blurb = cs.querySelector(".sec-blurb");
+      var calHost = document.createElement("div");
+      calHost.innerHTML = calHTML();
+      cs.insertBefore(calHost.firstChild, blurb.nextSibling);
+    }
+    paintProgress();
+    paintClock();
+  }
+
+  function paintProgress(){
+    var total = 0, n = 0, urgent = 0;
+    SECTIONS.forEach(function(s){ s.items.forEach(function(it){
+      total++; if(done[it.id]) n++;
+      if(it.pill && it.pill.tone === "urgent" && !done[it.id]) urgent++;
+    });});
+    el("pcNum").textContent = n + " / " + total;
+    el("pcBar").style.width = (total ? (n / total * 100) : 0).toFixed(1) + "%";
+    el("pcSub").innerHTML = urgent
+      ? "이번 주 안에 끝내면 좋은 항목이 <b>" + urgent + "개</b> 남았어요."
+      : "오늘 챙길 항목은 다 정리됐어요. 고생하셨어요!";
+  }
+
+  /* ================= 탭 ================= */
+  function renderTabs(){
+    var counts = {};
+    SECTIONS.forEach(function(s){ counts[s.id] = s.items.length; });
+    var total = SECTIONS.reduce(function(a,s){ return a + s.items.length; }, 0);
+    var tabs = [{id:"all", name:"전체", n:total}].concat(SECTIONS.map(function(s){ return {id:s.id, name:s.name, n:counts[s.id]}; }));
+    el("tabs").innerHTML = tabs.map(function(t){
+      return '<button class="tab' + (state.cat === t.id ? " on" : "") + '" type="button" role="tab" aria-selected="' + (state.cat === t.id) + '" data-cat="' + t.id + '">' + t.name + ' <b>' + t.n + '</b></button>';
+    }).join("");
+  }
+
+  /* ================= 달력 ================= */
+  function calHTML(){
+    var items = SECTIONS.filter(function(s){ return s.id === "cal"; })[0].items;
+    var first = new Date(Date.UTC(2026, 11, 1));
+    var startPad = first.getUTCDay();
+    var days = 31;
+    var cells = [];
+    var dows = ["일","월","화","수","목","금","토"].map(function(d,i){
+      return '<div class="caldow' + (i===0?" sun":i===6?" sat":"") + '">' + d + '</div>';
+    }).join("");
+    for(var i=0;i<startPad;i++) cells.push('<div class="cell pad"></div>');
+    for(var d=1; d<=days; d++){
+      var iso = "2026-12-" + two(d);
+      var evs = [];
+      items.forEach(function(it){
+        var a = dayNum(it.date), b = it.end ? dayNum(it.end) : a, t = dayNum(iso);
+        if(t >= a && t <= b){
+          var kind = it.id.indexOf("c1223") === 0 ? "travel" : "cal";
+          if(kind === "cal" && it.title.indexOf("송년회") >= 0) kind = "party";
+          evs.push(kind);
+        }
+      });
+      var isToday = iso === "2026-12-01";
+      var sel = state.day === iso;
+      cells.push('<div class="cell' + (evs.length ? " has" : "") + (sel ? " sel" : "") + (isToday ? " today" : "") + '"' +
+        (evs.length ? ' data-day="' + iso + '" role="button" tabindex="0"' : '') + '>' +
+        '<span class="n">' + d + '</span>' +
+        (evs.length ? '<span class="marks">' + evs.map(function(k){ return '<i class="ev ' + k + '"></i>'; }).join("") + '</span>' : '') +
+        '</div>');
+    }
+    return '<div class="calwrap"><div class="calhead"><b>2026년 12월</b><span>' +
+      (state.day ? '<button class="mini" type="button" id="clearDay" style="padding:3px 8px">선택 해제</button>' : '날짜를 누르면 그날 일정만 보여요') +
+      '</span></div><div class="calgrid">' + dows + cells.join("") + '</div></div>';
+  }
+
+  /* ================= 이벤트 ================= */
+  function setSay(text){
+    var p = el("sayText");
+    p.textContent = text;
+    p.classList.remove("flash");
+    void p.offsetWidth;
+    p.classList.add("flash");
+  }
+  function jump(cat){
+    state.cat = cat; state.day = null;
+    renderTabs(); render();
+    var target = cat === "cal" ? "sec-cal" : "sec-" + cat;
+    var node = el(target);
+    if(node){ window.scrollTo({top: node.getBoundingClientRect().top + window.pageYOffset - 104, behavior:"smooth"}); }
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    var tick = t.closest ? t.closest(".tick") : null;
+    if(tick){
+      var art = tick.closest(".item");
+      var id = art.getAttribute("data-id");
+      done[id] = !done[id];
+      if(!done[id]) delete done[id];
+      save();
+      art.classList.toggle("done", !!done[id]);
+      tick.setAttribute("aria-checked", done[id] ? "true" : "false");
+      paintProgress();
+      var sec = SECTIONS.filter(function(s){ return s.items.some(function(i){ return i.id === id; }); })[0];
+      var dn = sec.items.filter(function(i){ return !!done[i.id]; }).length;
+      var meta = document.querySelector("#sec-" + sec.id + " .meta");
+      if(meta) meta.textContent = dn + " / " + sec.items.length + " 완료";
+      return;
+    }
+    var day = t.closest ? t.closest("[data-day]") : null;
+    if(day){
+      state.day = state.day === day.getAttribute("data-day") ? null : day.getAttribute("data-day");
+      render();
+      return;
+    }
+    if(t.id === "clearDay"){ state.day = null; render(); return; }
+
+    var tab = t.closest ? t.closest(".tab") : null;
+    if(tab){ state.cat = tab.getAttribute("data-cat"); state.day = null; renderTabs(); render(); return; }
+
+    var segBtn = t.closest ? t.closest(".seg button") : null;
+    if(segBtn){
+      state.status = segBtn.getAttribute("data-status");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ b.classList.toggle("on", b === segBtn); });
+      render();
+      return;
+    }
+
+    var jumper = t.closest ? t.closest("[data-jump]") : null;
+    if(jumper){ jump(jumper.getAttribute("data-jump")); return; }
+  });
+
+  document.addEventListener("keydown", function(e){
+    var k = e.target;
+    if(e.key === "Enter" || e.key === " "){
+      if(k.classList && (k.classList.contains("hotspot") || k.classList.contains("dday") || k.classList.contains("cell"))){
+        e.preventDefault(); k.click();
+      }
+    }
+  });
+
+  el("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); render(); });
+
+  /* 방 안 오브젝트 */
+  function bindRoom(){
+    var spots = document.querySelectorAll(".hotspot");
+    Array.prototype.forEach.call(spots, function(s){
+      function act(){
+        var target = s.getAttribute("data-target");
+        var brief = s.getAttribute("data-brief");
+        if(target === "tip"){
+          setSay(brief || TIPS[Math.floor(Math.random() * TIPS.length)]);
+          return;
+        }
+        if(brief) setSay(brief);
+        jump(target);
+      }
+      s.addEventListener("click", act);
+      s.addEventListener("mouseenter", function(){
+        var target = s.getAttribute("data-target");
+        if(target === "tip") return;
+        var brief = s.getAttribute("data-brief");
+        if(brief) setSay(brief);
+      });
+    });
+  }
+
+  el("topBtn").addEventListener("click", function(){
+    state.cat = "all"; state.status = "todo"; state.day = null; state.q = ""; el("q").value = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ b.classList.toggle("on", b.getAttribute("data-status") === "todo"); });
+    renderTabs(); render();
+    window.scrollTo({top: el("sections").offsetTop - 118, behavior:"smooth"});
+  });
+
+  el("resetBtn").addEventListener("click", function(){
+    if(!window.confirm("완료 표시를 모두 지울까요? (숙소 확정 표시도 함께 지워집니다)")) return;
+    done = {};
+    save();
+    SECTIONS.forEach(function(s){ s.items.forEach(function(it){ if(it.pre) done[it.id] = true; }); });
+    render();
+  });
+
+  /* ================= 시작 ================= */
+  renderDday();
+  renderTabs();
+  render();
+  paintHeader();
+  paintClock();
+  bindRoom();
+  setInterval(paintClock, 1000);
+})();
+</script>
+</body>
+</html>
