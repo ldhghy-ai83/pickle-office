@@ -152,14 +152,14 @@ body{
 .empty{grid-column:1/-1; text-align:center; padding:34px 16px; color:var(--muted); font-size:13px; background:#fff; border:1px dashed #E3DBCB; border-radius:16px}
 
 /* ---------- calendar ---------- */
-.calwrap{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px}
+.calwrap{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 13px 13px; margin-bottom:10px; max-width:620px}
 .calhead{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px}
 .calhead b{font-size:13px; font-weight:800}
 .calhead span{font-size:11px; color:var(--muted)}
 .calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
 .caldow{text-align:center; font-size:10.5px; font-weight:700; color:var(--muted); padding-bottom:2px}
 .caldow.sun{color:#D96A62} .caldow.sat{color:#5A83D6}
-.cell{position:relative; aspect-ratio:1/.92; border-radius:10px; border:1px solid transparent; background:#FCFAF6; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:5px; font-size:11.5px; font-weight:650; color:#5B6379; cursor:default; transition:.15s}
+.cell{position:relative; height:clamp(40px,3.7vw,45px); border-radius:10px; border:1px solid transparent; background:#FCFAF6; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:5px; font-size:11.5px; font-weight:650; color:#5B6379; cursor:default; transition:.15s}
 .cell.pad{background:transparent; color:#D5D0C6}
 .cell.has{cursor:pointer; background:#F4F7FF; border-color:#E3EAFA}
 .cell.has:hover{border-color:#C9D8F6; transform:translateY(-1px)}
@@ -167,7 +167,7 @@ body{
 .cell.sel .ev{background:rgba(255,255,255,.85)}
 .cell.today{box-shadow:inset 0 0 0 1.6px #E4635B}
 .cell .n{font-variant-numeric:tabular-nums}
-.cell .marks{display:flex; gap:2.5px; margin-top:3px; flex-wrap:wrap; justify-content:center}
+.cell .marks{display:flex; gap:2.5px; margin-top:2px; flex-wrap:wrap; justify-content:center}
 .ev{width:5px; height:5px; border-radius:50%}
 .ev.party{background:#7156CE} .ev.travel{background:#4A79E8} .ev.cal{background:#D9962F}
 .cell .tag{position:absolute; bottom:3px; font-size:8.5px; font-weight:800; letter-spacing:-0.02em; color:#7C86A0}
