@@ -147,6 +147,12 @@ body{
 .lnk{display:inline-flex; align-items:center; gap:3px; margin-top:9px; font-size:11.5px; font-weight:700; color:var(--blue); text-decoration:none}
 .lnk:hover{text-decoration:underline}
 .cd{font-variant-numeric:tabular-nums; font-weight:800; color:var(--red)}
+.item.calrow{align-items:center; padding:9px 14px 9px 12px}
+.item.calrow .r1{align-items:center; gap:10px; flex-wrap:wrap}
+.item.calrow h3{flex:1 1 auto; min-width:0}
+.dchip{flex:0 0 auto; font-size:10.8px; font-weight:750; color:#8A6516; background:#FCF3E1; border:1px solid #F4E3C2; border-radius:8px; padding:2.5px 8px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.cmeta{margin-left:auto; font-size:11.5px; color:var(--muted); white-space:nowrap}
+@media (max-width:600px){ .cmeta{margin-left:0; flex-basis:100%; white-space:normal} }
 .item .live{display:inline-block; margin-top:8px; font-size:11.5px; font-weight:700; color:var(--red); font-variant-numeric:tabular-nums}
 .foot{grid-column:1 / -1; margin:2px 0 0; font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:6px}
 .empty{grid-column:1/-1; text-align:center; padding:34px 16px; color:var(--muted); font-size:13px; background:#fff; border:1px dashed #E3DBCB; border-radius:16px}
@@ -594,13 +600,14 @@ body{
   }
   function calItemHTML(it){
     var isDone = !!done[it.id];
-    return '<article class="item wide' + (isDone ? " done" : "") + '" data-id="' + it.id + '">' +
+    var meta = (it.time ? it.time : "종일") + (it.sub ? " · " + it.sub : "");
+    return '<article class="item wide calrow' + (isDone ? " done" : "") + '" data-id="' + it.id + '">' +
       '<button class="tick" type="button" role="checkbox" aria-checked="' + isDone + '" aria-label="완료 표시"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.4 12 13 4.6"/></svg></button>' +
-      '<div class="body">' +
-        '<div class="r1"><h3>' + it.title + '</h3>' +
-          '<span class="pill ' + (it.kind === "cal" ? "p-soon" : "p-info") + '">' + it.when + '</span></div>' +
-        '<div class="facts"><div><dt>시간</dt><dd>' + (it.time || "종일") + (it.sub ? " · " + it.sub : "") + '</dd></div></div>' +
-      '</div></article>';
+      '<div class="body"><div class="r1">' +
+        '<span class="dchip">' + it.when + '</span>' +
+        '<h3>' + it.title + '</h3>' +
+        '<span class="cmeta">' + meta + '</span>' +
+      '</div></div></article>';
   }
   function itemHTML(it){
     if(it.kind === "cal") return calItemHTML(it);
